@@ -1,113 +1,116 @@
-# Enlairats — 3D print guide
+# Enlairats — Guia d’impressió 3D
 
-STL files and print notes for the physical edition of **Enlairats**.
+Click [here](README.en.md) for the English version of this README.
 
-All parts in this folder are designed for **PLA**, **no supports**, and (except the Chicago screws) print at **100% scale**.
+Fitxers STL i notes d’impressió per a l’edició física d’**Enlairats**.
 
-## Contents
+Totes les peces d’aquesta carpeta estan pensades per a **PLA**, **sense suports**, i (excepte els cargols Chicago) s’imprimeixen a escala **100%**.
 
-1. [Photos](#1-photos)
-2. [Full game — what to print](#2-full-game--what-to-print)
-3. [Recommended print settings](#3-recommended-print-settings)
-4. [Box (remix)](#4-box-remix)
-5. [Chicago screws (rulebook)](#5-chicago-screws-rulebook)
-6. [Folder layout](#6-folder-layout)
-7. [License](#7-license)
+## Continguts
+
+1. [Fotos](#1-fotos)
+2. [Joc complet — què cal imprimir](#2-joc-complet--què-cal-imprimir)
+3. [Paràmetres d’impressió recomanats](#3-paràmetres-dimpressió-recomanats)
+4. [Caixa (remix)](#4-caixa-remix)
+5. [Cargols Chicago (llibre de regles)](#5-cargols-chicago-llibre-de-regles)
+6. [Estructura de carpetes](#6-estructura-de-carpetes)
+7. [Llicència](#7-llicència)
 
 ---
 
-## 1. Photos
+## 1. Fotos
 
-Finished print of the physical game (see [`photos/`](photos/)):
+Impressió acabada del joc físic (vegeu [`photos/`](photos/)):
 
 <p align="center">
-  <img src="photos/enlairats_all.jpg" alt="Enlairats full set: box, board, cards, and rules" width="520">
+  <img src="photos/enlairats_all.jpg" alt="Conjunt complet d'Enlairats: caixa, tauler, cartes i regles" width="520">
 </p>
 
-<p align="center"><em>Full set — box, board, puzzle cards, and rules booklet</em></p>
+<p align="center"><em>Conjunt complet — caixa, tauler, cartes de puzzle i llibre de regles</em></p>
 
 <p align="center">
-  <img src="photos/enlairats_box.jpg" alt="Enlairats box packed with board, buildings, and clue tokens" width="520">
+  <img src="photos/enlairats_box.jpg" alt="Caixa d'Enlairats amb tauler, edificis i fitxes de pista" width="520">
 </p>
 
-<p align="center"><em>Box packed with board, buildings, and clue tokens</em></p>
+<p align="center"><em>Caixa amb tauler, edificis i fitxes de pista</em></p>
 
 <p align="center">
-  <img src="photos/enlairats_game.jpg" alt="Enlairats board in play with buildings and clue tokens" width="520">
+  <img src="photos/enlairats_game.jpg" alt="Tauler d'Enlairats en joc amb edificis i fitxes de pista" width="520">
 </p>
 
-<p align="center"><em>Board in play with buildings and clue tokens</em></p>
+<p align="center"><em>Tauler en joc amb edificis i fitxes de pista</em></p>
 
 ---
 
-## 2. Full game — what to print
+## 2. Joc complet — què cal imprimir
 
-| Item | File(s) | Qty | Notes |
-| ---- | ------- | --- | ----- |
-| Board | [`stl/board/board.stl`](stl/board/board.stl) | 1 | Play surface (4×4) |
-| Masia Freixa | [`stl/buildings/Masia_Freixa.stl`](stl/buildings/Masia_Freixa.stl) | 4 | Height 1 — print four copies |
-| Casa Amatller | [`stl/buildings/Casa_Amatller.stl`](stl/buildings/Casa_Amatller.stl) | 4 | Height 2 — print four copies |
-| Torre Galatea | [`stl/buildings/Torre_Galatea.stl`](stl/buildings/Torre_Galatea.stl) | 4 | Height 3 — print four copies |
-| Sagrada Família | [`stl/buildings/Sagrada_Familia.stl`](stl/buildings/Sagrada_Familia.stl) | 4 | Height 4 — print four copies |
-| Clue tokens | [`stl/clues/Clues_all.stl`](stl/clues/Clues_all.stl) | 1 plate | Full set of border clues |
-| Box body | [`stl/box/box_body.stl`](stl/box/box_body.stl) | 1 | Remix — see [§4 Box](#4-box-remix) |
-| Box lid | [`stl/box/box_lid.stl`](stl/box/box_lid.stl) | 1 | Remix — see [§4 Box](#4-box-remix) |
-| Box logo | [`stl/box/box_logo.stl`](stl/box/box_logo.stl) | 1 | Glue onto the lid |
-| Chicago screw (rules binding) | [MakerWorld model](https://makerworld.com/es/models/1420755-chicago-screws) | 1 | Print at **65%** scale — see [§5](#5-chicago-screws-rulebook) |
-| Magnets (box) | — (hardware) | 8 | 6×3 mm, for body and lid |
+| Element | Fitxer(s) | Qtat. | Notes |
+| ------- | --------- | ----- | ----- |
+| Tauler | [`stl/board/board.stl`](stl/board/board.stl) | 1 | Superfície de joc (4×4) |
+| Masia Freixa | [`stl/buildings/Masia_Freixa.stl`](stl/buildings/Masia_Freixa.stl) | 4 | Alçada 1 — imprimiu quatre còpies |
+| Casa Amatller | [`stl/buildings/Casa_Amatller.stl`](stl/buildings/Casa_Amatller.stl) | 4 | Alçada 2 — imprimiu quatre còpies |
+| Torre Galatea | [`stl/buildings/Torre_Galatea.stl`](stl/buildings/Torre_Galatea.stl) | 4 | Alçada 3 — imprimiu quatre còpies |
+| Sagrada Família | [`stl/buildings/Sagrada_Familia.stl`](stl/buildings/Sagrada_Familia.stl) | 4 | Alçada 4 — imprimiu quatre còpies |
+| Fitxes de pista | [`stl/clues/Clues_all.stl`](stl/clues/Clues_all.stl) | 1 placa | Conjunt complet de pistes del contorn |
+| Cos de la caixa | [`stl/box/box_body.stl`](stl/box/box_body.stl) | 1 | Remix — vegeu [§4 Caixa](#4-caixa-remix) |
+| Tapa de la caixa | [`stl/box/box_lid.stl`](stl/box/box_lid.stl) | 1 | Remix — vegeu [§4 Caixa](#4-caixa-remix) |
+| Logo de la caixa | [`stl/box/box_logo.stl`](stl/box/box_logo.stl) | 1 | Enganxeu-lo a la tapa |
+| Cargol Chicago (enquadernació de regles) | [Model de MakerWorld](https://makerworld.com/es/models/1420755-chicago-screws) | 1 | Imprimiu a escala **65%** — vegeu [§5](#5-cargols-chicago-llibre-de-regles) |
+| Imants (caixa) | — (ferreteria) | 8 | 6×3 mm, per al cos i la tapa |
 
-[`Clues_nums_1234.stl`](stl/clues/Clues_nums_1234.stl) is available if you prefer to print clue pieces in smaller batches. [`Clues_num_2.stl`](stl/clues/Clues_num_2.stl) is an optional **supplement**: the clue “2” is used more often, so you may want extras.
-
----
-
-## 3. Recommended print settings
-
-| Part | Layer height | Infill | Other |
-| ---- | ------------ | ------ | ----- |
-| Buildings | 0.08 mm | 10% | One colour per building (single-extruder OK) |
-| Clue tokens | 0.08 mm | 15% | Dual-colour look via filament swap (see [§3.1](#31-colour-tips-single-extruder)) |
-| Board | 0.4 mm | 15% | |
-| Box body & lid | 0.4 mm | 10% | Needs 8× magnets 6×3 mm |
-| Box logo | 0.08 mm | 10% | Glue onto the lid after printing |
-| Chicago screws | 0.16 mm | 15% | **65%** scale, 4 walls — see [§5](#5-chicago-screws-rulebook) |
-
-Entire project: **PLA**, **no supports**.
-
-### 3.1 Colour tips (single-extruder)
-
-- Print each **building** type in a **different colour** so heights are easy to tell apart at the table.
-- For **clue tokens**, start in one colour and **swap filament near the end of the print** so the top layers (the numbers) use a contrasting colour and stand out.
+[`Clues_nums_1234.stl`](stl/clues/Clues_nums_1234.stl) és disponible si preferiu imprimir les fitxes de pista en lots més petits. [`Clues_num_2.stl`](stl/clues/Clues_num_2.stl) és un **suplement** opcional: la pista “2” s’utilitza més sovint, així que pot ser útil tenir-ne de més.
 
 ---
 
-## 4. Box (remix)
+## 3. Paràmetres d’impressió recomanats
 
-The box ([`box_body.stl`](stl/box/box_body.stl), [`box_lid.stl`](stl/box/box_lid.stl)) is a remix of:
+| Peça | Alçada de capa | Farciment | Altres |
+| ---- | -------------- | --------- | ------ |
+| Edificis | 0,08 mm | 10% | Un color per edifici (un sol extrusor és suficient) |
+| Fitxes de pista | 0,08 mm | 15% | Aspecte bicolor amb canvi de filament (vegeu [§3.1](#31-consells-de-color-una-sola-extrusora)) |
+| Tauler | 0,4 mm | 15% | |
+| Cos i tapa de la caixa | 0,4 mm | 10% | Calen 8 imants 6×3 mm |
+| Logo de la caixa | 0,08 mm | 10% | Enganxeu-lo a la tapa després d’imprimir |
+| Cargols Chicago | 0,16 mm | 15% | Escala **65%**, 4 parets — vegeu [§5](#5-cargols-chicago-llibre-de-regles) |
 
-[Magnetic Box (Parametric)](https://www.printables.com/model/643648-magnetic-box-parametric) by the original author on Printables.
+Tot el projecte: **PLA**, **sense suports**.
 
-That work is licensed under **Creative Commons Attribution 4.0 International (CC BY 4.0)**. Attribution to the original model is required when you share the remixed box.
+### 3.1 Consells de color (un sol extrusor)
 
-The Enlairats **logo** insert ([`box_logo.stl`](stl/box/box_logo.stl)) is original to this project; glue it onto the lid. Fit **8** magnets (**6×3 mm**) into the body and lid as designed.
-
----
-
-## 5. Chicago screws (rulebook)
-
-To bind the printed paper rules (see [`2d_prints/`](../2d_prints/)), you can print Chicago screws from:
-
-[Chicago screws on MakerWorld](https://makerworld.com/es/models/1420755-chicago-screws)
-
-Recommended settings for Enlairats: **65%** scale, **0.16 mm** layer height, **4 walls**, **15%** infill. One screw set is enough for the rulebook.
+- Imprimiu cada tipus d’**edifici** en un **color diferent** perquè les alçades es distingeixin fàcilment a la taula.
+- Per a les **fitxes de pista**, comenceu amb un color i **canvieu el filament cap al final de la impressió** perquè les capes superiors (els números) siguin d’un color contrastat i destaquin.
 
 ---
 
-## 6. Folder layout
+## 4. Caixa (remix)
+
+La caixa ([`box_body.stl`](stl/box/box_body.stl), [`box_lid.stl`](stl/box/box_lid.stl)) és un remix de:
+
+[Magnetic Box (Parametric)](https://www.printables.com/model/643648-magnetic-box-parametric) de l’autor original a Printables.
+
+Aquesta obra està sota llicència **Creative Commons Attribution 4.0 International (CC BY 4.0)**. Cal atribuir el model original quan compartiu la caixa remesclada.
+
+L’inserció del **logo** d’Enlairats ([`box_logo.stl`](stl/box/box_logo.stl)) és original d’aquest projecte; enganxeu-la a la tapa. Col·loqueu **8** imants (**6×3 mm**) al cos i a la tapa tal com està dissenyat.
+
+---
+
+## 5. Cargols Chicago (llibre de regles)
+
+Per enquadernar les regles impreses en paper (vegeu [`2d_prints/`](../2d_prints/)), podeu imprimir cargols Chicago a partir de:
+
+[Chicago screws a MakerWorld](https://makerworld.com/es/models/1420755-chicago-screws)
+
+Paràmetres recomanats per a Enlairats: escala **65%**, alçada de capa **0,16 mm**, **4 parets**, farciment **15%**. Un conjunt de cargol és suficient per al llibre de regles.
+
+---
+
+## 6. Estructura de carpetes
 
 ```text
 3d_prints/
-├── README.md          # this guide
-├── photos/            # finished-print photos
+├── README.md          # guia en català (per defecte)
+├── README.en.md       # guia en anglès
+├── photos/            # fotos de la impressió acabada
 └── stl/
     ├── board/         # board.stl
     ├── buildings/     # one STL per building (print ×4 each)
@@ -117,8 +120,8 @@ Recommended settings for Enlairats: **65%** scale, **0.16 mm** layer height, **4
 
 ---
 
-## 7. License
+## 7. Llicència
 
-Unless noted above, files in this folder follow the repository license: **CC BY-NC 4.0** (see root [`LICENSE`](../LICENSE) and [`NOTICE`](../NOTICE)). Non-commercial use only; attribution required.
+Si no s’indica el contrari més amunt, els fitxers d’aquesta carpeta segueixen la llicència del repositori: **CC BY-NC 4.0** (vegeu [`LICENSE`](../LICENSE) i [`NOTICE`](../NOTICE) a l’arrel). Només ús no comercial; cal atribució.
 
-The remixed **box body and lid** additionally require compliance with the original model’s **CC BY 4.0** terms (credit the [Printables source](https://www.printables.com/model/643648-magnetic-box-parametric) linked in [§4](#4-box-remix)).
+El **cos i la tapa** de la caixa remesclada, a més, exigeixen complir els termes **CC BY 4.0** del model original (citeu la [font de Printables](https://www.printables.com/model/643648-magnetic-box-parametric) enllaçada a la [§4](#4-caixa-remix)).

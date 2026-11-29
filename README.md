@@ -1,34 +1,35 @@
 # Enlairats
 
-<p align="center">
-  <img src="2d_prints/graphics/cover_v2.png" alt="Enlairats cover" width="420">
-</p>
-
-**Enlairats** is a Catalan Modernista edition of the classic **Skyscrapers** (also known as Towers) logic puzzle: fill a grid with building heights so every border clue is satisfied.
-
-This repository contains everything needed to create a complete, printable version of the game, including a 3D-printable board and pieces, 2D-printable (paper or cardstock) rules and game boards, and the software used to generate all these materials.
-
-Enlairats is an original presentation built on the well-known genre of Skyscrapers/Towers mechanic.
+Click [here](README.en.md) for the English version of this README.
 
 <p align="center">
-  <img src="3d_prints/photos/enlairats_all.jpg" alt="Enlairats full set: box, board, cards, and rules" width="480">
+  <img src="2d_prints/graphics/cover_v2.png" alt="Portada d'Enlairats" width="420">
 </p>
 
+**Enlairats** és una reinterpretació del clàssic joc de lògica **Gratacels** (també conegut com a Torres), inspirada en l’arquitectura modernista catalana. L’objectiu del joc és completar una graella amb edificis de diferents alçades, respectant les pistes que indiquen quants edificis es poden veure des de cadascun dels costats del tauler.
 
-**License:** [CC BY-NC 4.0](LICENSE) (non-commercial). Bundled fonts are under the SIL OFL — see [NOTICE](NOTICE).
+Aquest repositori recull tots els materials i recursos necessaris per crear la teva pròpia versió del joc: el tauler i les peces per imprimir en 3D, les regles, els taulers en format 2D per imprimir en paper o cartolina i el programari per generar aquests materials.
 
-## Contents
+**Enlairats** és una proposta original que combina els reptes de lògica del conegut joc *Skyscrapers* amb el modernisme català, oferint una experiència de joc 'analògic' d'aquest clàssic passatemps.
 
-1. [What’s in the repo](#1-whats-in-the-repo)
-2. [How to play Skyscrapers/Enlairats](#2-how-to-play-skyscrapersenlairats)
-3. [How to print the game](#3-how-to-print-the-game)
-4. [Software (CLI)](#4-software-cli)
-5. [For developers](#5-for-developers)
-6. [License and attribution](#6-license-and-attribution)
+<p align="center">
+  <img src="3d_prints/photos/enlairats_all.jpg" alt="Conjunt complet d'Enlairats: caixa, tauler, cartes i regles" width="480">
+</p>
+
+**Llicència:** [CC BY-NC 4.0](LICENSE) (no comercial). Les tipografies incloses són sota la SIL OFL — vegeu [NOTICE](NOTICE).
+
+## Continguts
+
+1. [Què hi ha al repositori](#1-què-hi-ha-al-repositori)
+2. [Com es juga a Gratacels/Enlairats](#2-com-es-juga-a-gratacelsenlairats)
+3. [Com imprimir el joc](#3-com-imprimir-el-joc)
+4. [Programari (CLI)](#4-programari-cli)
+5. [Per a desenvolupadors](#5-per-a-desenvolupadors)
+6. [Llicència i atribució](#6-llicència-i-atribució)
 
 ---
 
-## 1. What’s in the repo
+## 1. Què hi ha al repositori
 
 ```text
 enlairats/
@@ -45,66 +46,70 @@ enlairats/
 ```
 ---
 
-## 2. How to play Skyscrapers/Enlairats
+## 2. Com es juga a Gratacels/Enlairats
 
-For instructions on how to play Enlairats, refer to the [rulebook (Catalan)](2d_prints/rules/sample_instructions.pdf) or the [rulebook (English)](2d_prints/rules/sample_instructions_en.pdf).
+Per a les instruccions de joc d’Enlairats, consulteu el [llibre de regles (català)](2d_prints/rules/sample_instructions.pdf) o el [llibre de regles (anglès)](2d_prints/rules/sample_instructions_en.pdf).
 
-The classical (abstract) Skyscrapers game works as follows.
+**Enlairats** es basa en les regles del clàssic joc de lògica Gratacels. El joc clàssic (abstracte) de Gratacels funciona així.
 
-The **goal** is to fill an `N×N` grid with building heights so that every clue around the border is satisfied.
-- Each cell gets a height from **1** (shortest) to **N** (tallest).
-- In every **row** and every **column**, each height appears **exactly once** (a Latin square of `1…N`).
-- Numbers on the four borders tell you how many buildings are **visible** looking straight into that row or column from that side. A building is visible if it is **strictly taller** than every building in front of it. Empty clue slots give no information for that edge.
+L’**objectiu** és completar una graella `N×N` amb edificis de diferents alçades, respectant les pistes situades al voltant del tauler.
 
-There is exactly one correct solution for each generated puzzle.
+Les regles són senzilles:
 
-Enlairats brings this abstract puzzle to life: instead of entering numbers in a grid, players place Modernista building miniatures on a physical game board. 
+- Cada casella ha de contenir un edifici d’una alçada entre **1** (el més baix) i **N** (el més alt).
+- A cada **fila** i a cada **columna** hi ha d’haver exactament un edifici de cada alçada, sense repeticions.
+- Els números situats als quatre costats del tauler indiquen quants edificis es poden veure des d’aquella perspectiva. Els edificis més alts amaguen els més baixos que tenen al darrere.
+- L’absència d’una pista significa que no es proporciona cap informació des d’aquella perspectiva.
 
----
+Cada repte generat té una única solució correcta, que cal descobrir mitjançant la lògica i la deducció.
 
-## 3. How to print the game
-
-### 3.1 2D prints (aka paper / cardboard)
-
-The rulebook ([Catalan A4](2d_prints/rules/sample_instructions_a4.pdf) / [English A4](2d_prints/rules/sample_instructions_en_a4.pdf)) and sample puzzle boards ([Catalan](2d_prints/boards/sample_boards.pdf) / [English](2d_prints/boards/sample_boards_en.pdf)) ready to print can be found in the [2d_prints](2d_prints/) folder.
-
-You can also use the accompanying Python code to generate new puzzle boards and regenerate the rulebook (see [Section 4](#4-software-cli)). The scripts allow you to customize the board size and other settings.
-
-**Recommended print settings:** 100% scale, colour, cardstock 250–300 g/m², duplex, flip on the **long edge**, bind with a Chicago screw or ring (rulebook).
-
-<p align="center">
-  <img src="3d_prints/photos/enlairats_rules_and_boards.jpg" alt="Enlairats printed rules booklet and puzzle board cards" width="480">
-</p>
-
-### 3.2 3D prints
-
-See [`3d_prints/README.md`](3d_prints/README.md) for the full-game print table, settings, and box remix attribution.
-
-STL files for buildings, board, clue tokens, and box are under [`3d_prints/stl/`](3d_prints/stl/). 
-
-<p align="center">
-  <img src="3d_prints/photos/enlairats_box.jpg" alt="Enlairats box packed with board, buildings, and clue tokens" width="480">
-</p>
-
-<p align="center">
-  <img src="3d_prints/photos/enlairats_game.jpg" alt="Enlairats board in play with buildings and clue tokens" width="480">
-</p>
+**Enlairats** dona vida a aquest joc abstracte i el converteix en una experiència tangible i visual. En lloc d’escriure números en una graella, els jugadors construeixen un petit paisatge urbà col·locant miniatures d’edificis modernistes catalans sobre un tauler físic.
 
 ---
 
-## 4. Software (CLI)
+## 3. Com imprimir el joc
 
-The Python package in `skyscrapers/` is a command-line toolkit for the digital side of Enlairats. With it you can:
+### 3.1 Impressions 2D (paper / cartolina)
 
-- **Generate** uniquely solvable Skyscrapers/Enlairats puzzles as JSON
-- **Show**, **play**, and **rate** boards (ASCII view, desktop UI, difficulty trace)
-- **Print** the rules booklet (Catalan or English) and Modernista board cards as PDFs
+El llibre de regles ([català A4](2d_prints/rules/sample_instructions_a4.pdf) / [anglès A4](2d_prints/rules/sample_instructions_en_a4.pdf)) i els taulers d’exemple ([català](2d_prints/boards/sample_boards.pdf) / [anglès](2d_prints/boards/sample_boards_en.pdf)) a punt per imprimir es troben a la carpeta [2d_prints](2d_prints/).
 
-The subsections below cover setup and each command.
+També podeu fer servir el codi Python del projecte per generar nous taulers i tornar a generar el llibre de regles (vegeu la [secció 4](#4-programari-cli)). Els scripts permeten personalitzar la mida del tauler i altres paràmetres.
 
-### 4.1 Setup
+**Paràmetres d’impressió recomanats:** escala al 100%, color, cartolina 250–300 g/m², dúplex, gir pel **cantó llarg**, enquadernació amb cargol Chicago o anella (llibre de regles).
 
-**Requirements:** Python 3.10+, NumPy, ReportLab (for PDF commands), Tkinter (for `play`). Fonts are bundled under `2d_prints/graphics/fonts/`.
+<p align="center">
+  <img src="3d_prints/photos/enlairats_rules_and_boards.jpg" alt="Llibre de regles i cartes de tauler d'Enlairats impresos" width="480">
+</p>
+
+### 3.2 Impressions 3D
+
+Consulteu [`3d_prints/README.md`](3d_prints/README.md) per a les indicacions específiques sobre com imprimir les parts 3D del joc.
+
+Els fitxers STL del tauler, els edificis, les fitxes de pista i la caixa són a [`3d_prints/stl/`](3d_prints/stl/).
+
+<p align="center">
+  <img src="3d_prints/photos/enlairats_box.jpg" alt="Caixa d'Enlairats amb tauler, edificis i fitxes de pista" width="480">
+</p>
+
+<p align="center">
+  <img src="3d_prints/photos/enlairats_game.jpg" alt="Tauler d'Enlairats en joc amb edificis i fitxes de pista" width="480">
+</p>
+
+---
+
+## 4. Programari (CLI)
+
+El paquet Python de `skyscrapers/` és una eina de línia d’ordres per a la part digital d’Enlairats. Amb ella podeu:
+
+- **Generar** puzzles Skyscrapers/Enlairats amb solució única en JSON
+- **Mostrar**, **jugar** i **valorar** taulers (vista ASCII, interfície d’escriptori, traça de dificultat)
+- **Imprimir** el llibre de regles (català o anglès) i les cartes de tauler modernistes en PDF
+
+Les subseccions següents cobreixen la configuració i cada ordre.
+
+### 4.1 Configuració
+
+**Requisits:** Python 3.10+, NumPy, ReportLab (per als PDF), Tkinter (per a `play`). Les tipografies són a `2d_prints/graphics/fonts/`.
 
 ```bash
 python3 -m venv .venv
@@ -112,7 +117,7 @@ source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
-### 4.2 Quick start
+### 4.2 Inici ràpid
 
 ```bash
 # Generate boards
@@ -128,11 +133,11 @@ python3 -m skyscrapers print_rules --a4
 python3 -m skyscrapers print_boards
 ```
 
-Defaults write JSON to `./sample_boards` and PDFs under `./2d_prints/`.
+Per defecte, els JSON es desen a `./sample_boards` i els PDF a `./2d_prints/`.
 
 ### 4.3 `generate`
 
-Creates uniquely solvable puzzle boards and writes each one as a JSON file (with clues, solution, and difficulty metadata).
+Crea taulers amb solució única i n’escriu cadascun com a fitxer JSON (amb pistes, solució i metadades de dificultat).
 
 ```bash
 python3 -m skyscrapers generate
@@ -141,19 +146,19 @@ python3 -m skyscrapers generate --count 2 --show
 python3 -m skyscrapers generate --count 1 --show --solution
 ```
 
-| Option | Default | Meaning |
-| ------ | ------- | ------- |
-| `--size` | `4` | Board size `N` |
-| `--count` | `10` | Number of boards |
-| `--clues` | `1-4N` | Clue-count interval `MIN-MAX` |
-| `--max-attempts` | `1000` | Max attempts per board |
-| `--output-dir` | `./sample_boards` | Output directory |
-| `--show` | off | ASCII art after each write |
-| `--solution` | off | With `--show`, fill the grid |
+| Opció | Per defecte | Significat |
+| ----- | ----------- | ---------- |
+| `--size` | `4` | Mida del tauler `N` |
+| `--count` | `10` | Nombre de taulers |
+| `--clues` | `1-4N` | Interval de pistes `MIN-MAX` |
+| `--max-attempts` | `1000` | Intents màxims per tauler |
+| `--output-dir` | `./sample_boards` | Directori de sortida |
+| `--show` | off | Art ASCII després de cada escriptura |
+| `--solution` | off | Amb `--show`, omple la graella |
 
 ### 4.4 `show` / `play` / `rate`
 
-Inspect an existing board in the terminal (`show`), solve it in a desktop window (`play`), or re-score it and print a full technique-ladder trace (`rate`).
+Visualitzeu un tauler existent al terminal (`show`), resoleu-lo en una finestra d’escriptori (`play`), o torneu a puntuar-lo i imprimiu una traça completa de l’escala de tècniques (`rate`).
 
 ```bash
 python3 -m skyscrapers show sample_boards/<id>.json
@@ -163,11 +168,11 @@ python3 -m skyscrapers play --random --output-dir ./sample_boards
 python3 -m skyscrapers rate sample_boards/<id>.json
 ```
 
-**Play window:** click a cell, type `1…N`, **Undo** / **Clear cell** / **Reset**. Delete/Backspace clears the selection.
+**Finestra de joc:** cliqueu una casella, escriviu `1…N`, **Undo** / **Clear cell** / **Reset**. Delete/Backspace buida la selecció.
 
 ### 4.5 `print_rules`
 
-Builds the printable Enlairats rules booklet PDF from embedded rules text (Catalan or English) and art under `2d_prints/graphics/`.
+Genera el PDF del llibre de regles d’Enlairats a partir del text encastat (català o anglès) i l’art de `2d_prints/graphics/`.
 
 ```bash
 python3 -m skyscrapers print_rules
@@ -177,24 +182,24 @@ python3 -m skyscrapers print_rules --lang en --a4
 python3 -m skyscrapers print_rules --output 2d_prints/rules/sample_instructions.pdf
 ```
 
-| Option | Default | Meaning |
-| ------ | ------- | ------- |
-| `--lang` | `ca` | `ca` or `en` |
-| `--output` | depends on `--lang` / `--a4` | See below |
-| `--a4` | off | Impose all 6 pages on one portrait A4 (9×9 cm tiles); backs = logo |
+| Opció | Per defecte | Significat |
+| ----- | ----------- | ---------- |
+| `--lang` | `ca` | `ca` o `en` |
+| `--output` | depèn de `--lang` / `--a4` | Vegeu més avall |
+| `--a4` | off | Imposa les 6 pàgines en un A4 vertical (rajoles 9×9 cm); el dors és el logo |
 
-Default output files:
+Fitxers de sortida per defecte:
 
-| | Catalan | English |
-| - | ------- | ------- |
-| Square pages | `sample_instructions.pdf` | `sample_instructions_en.pdf` |
-| A4 imposition | `sample_instructions_a4.pdf` | `sample_instructions_en_a4.pdf` |
+| | Català | Anglès |
+| - | ------ | ------ |
+| Pàgines quadrades | `sample_instructions.pdf` | `sample_instructions_en.pdf` |
+| Imposició A4 | `sample_instructions_a4.pdf` | `sample_instructions_en_a4.pdf` |
 
-With `--a4`, print **duplex, flip on the long edge**, then cut six **9×9 cm** cards.
+Amb `--a4`, imprimiu en **dúplex, gir pel cantó llarg**, i després retalleu sis cartes de **9×9 cm**.
 
 ### 4.6 `print_boards`
 
-Builds a home-printable A4 PDF of Enlairats board cards (Modernista style): puzzle fronts plus mirrored solution backs for duplex printing. Only **4×4** boards are accepted. Level names on the cards follow `--lang`.
+Genera un PDF A4 imprimible a casa amb cartes de tauler d’Enlairats (estil modernista): anvers del puzzle i dors amb la solució mirall per a impressió dúplex. Només s’accepten taulers **4×4**. Els noms de nivell de les cartes segueixen `--lang`.
 
 ```bash
 python3 -m skyscrapers print_boards
@@ -203,24 +208,24 @@ python3 -m skyscrapers print_boards --input-dir ./sample_boards --output 2d_prin
 python3 -m skyscrapers print_boards --board-size 6 --difficulty easy --difficulty "Mestre artesà"
 ```
 
-| Option | Default | Meaning |
-| ------ | ------- | ------- |
-| `--input-dir` | `./sample_boards` | Board JSON folder |
-| `--output` | `sample_boards.pdf` or `sample_boards_en.pdf` | Under `2d_prints/boards/` |
-| `--board-size` | `6` | Outer square card side (**cm**) |
-| `--difficulty` | all | Filter (repeatable); keys or CA/EN labels |
-| `--lang` | `ca` | `ca` or `en` (printed level names / “Solution”) |
+| Opció | Per defecte | Significat |
+| ----- | ----------- | ---------- |
+| `--input-dir` | `./sample_boards` | Carpeta de JSON de taulers |
+| `--output` | `sample_boards.pdf` o `sample_boards_en.pdf` | Sota `2d_prints/boards/` |
+| `--board-size` | `6` | Costat exterior de la carta (**cm**) |
+| `--difficulty` | all | Filtre (repetible); claus o etiquetes CA/EN |
+| `--lang` | `ca` | `ca` o `en` (noms de nivell impresos / “Solution”) |
 
-| JSON `difficulty` | Label (`--lang ca`) | Label (`--lang en`) |
-| ----------------- | ------------------- | ------------------- |
+| `difficulty` al JSON | Etiqueta (`--lang ca`) | Etiqueta (`--lang en`) |
+| -------------------- | ---------------------- | ---------------------- |
 | `easy` | Aprenent | Apprentice |
 | `medium` | Oficial | Journeyman |
 | `hard` | Mestre artesà | Master Craftsman |
 | `expert` | Arquitecte | Architect |
 
-### 4.7 Board JSON
+### 4.7 JSON del tauler
 
-Each generated puzzle is stored as one JSON file under `sample_boards/`, named with the puzzle id.
+Cada puzzle generat es desa com un fitxer JSON a `sample_boards/`, amb el nom de l’identificador del puzzle.
 
 ```text
 sample_boards/<id>.json
@@ -244,13 +249,13 @@ sample_boards/<id>.json
 }
 ```
 
-- `0` in a clue array = no clue on that edge.
-- `id` = first 16 hex chars of SHA-256 over canonical `N` + clues.
-- `difficulty` is derived from `difficulty_score`.
+- `0` en un vector de pistes = no hi ha pista en aquell cantó.
+- `id` = els primers 16 caràcters hexadecimals de SHA-256 sobre `N` + pistes en forma canònica.
+- `difficulty` es deriva de `difficulty_score`.
 
-### 4.8 Trim boards per difficulty
+### 4.8 Conservar taulers per dificultat
 
-Keeps a random sample of boards per difficulty level from `./sample_boards` and moves the rest to `sample_boards/to_delete/` (gitignored). Asks for confirmation before moving.
+Conserva una mostra aleatòria de taulers per nivell de dificultat a `./sample_boards` i mou la resta a `sample_boards/to_delete/` (ignorat per git). Demana confirmació abans de moure res.
 
 ```bash
 scripts/keep_boards.sh 10 15 10 5
@@ -258,9 +263,9 @@ scripts/keep_boards.sh 10 15 10 5
 
 ---
 
-## 5. For developers
+## 5. Per a desenvolupadors
 
-### 5.1 Package layout
+### 5.1 Estructura del paquet
 
 ```text
 skyscrapers/
@@ -279,39 +284,39 @@ skyscrapers/
   serialize.py     # puzzle id + JSON write
 ```
 
-### 5.2 Generation pipeline
+### 5.2 Pipeline de generació
 
-1. **Solution-first** — random Latin square of size `N`.
-2. **Full clues** — all `4N` border visibility counts.
-3. **Target clue count** — pick `k` in `[lo, hi]` (default `1…4N`).
-4. **Removal** — drop clues while the puzzle stays **uniquely** solvable; stop at `k` when possible.
-5. **Accept** if final clue count is in `[lo, hi]`; else retry.
-6. **Rate** with the technique ladder; write JSON.
+1. **Solution-first** — quadrat llatí aleatori de mida `N`.
+2. **Full clues** — tots els `4N` comptadors de visibilitat del contorn.
+3. **Target clue count** — tria `k` a `[lo, hi]` (per defecte `1…4N`).
+4. **Removal** — elimina pistes mentre el puzzle es manté **únicament** solvable; s’atura a `k` quan és possible.
+5. **Accept** si el nombre final de pistes és a `[lo, hi]`; si no, es torna a provar.
+6. **Rate** amb l’escala de tècniques; escriu el JSON.
 
-Uniqueness is mandatory (solver limit 2).
+La unicitat és obligatòria (límit del solucionador = 2).
 
-### 5.3 Architecture choices
+### 5.3 Decisions d’arquitectura
 
-| Decision | Rationale |
-| -------- | --------- |
-| Solution-first + clue removal | Real solution; uniqueness easier than clue-first |
-| Uniform random clue removal | No positional bias |
-| Nearest count inside interval | Exact `k` not always reachable |
-| Separate solver vs rater | Validity vs human-like hardness |
-| Stdlib + NumPy | Simple grids for v1 |
-| Hash id from `N` + clues | Stable playable identity |
-| Per-board seed | Reproducible singles; batches stay non-deterministic |
+| Decisió | Motiu |
+| ------- | ----- |
+| Solution-first + eliminació de pistes | Solució real; la unicitat és més fàcil que generar a partir de pistes |
+| Eliminació uniforme aleatòria de pistes | Sense biaix posicional |
+| Comptatge més proper dins de l’interval | Exactament `k` no sempre és assolible |
+| Solucionador i rater separats | Validesa vs duresa “humana” |
+| Stdlib + NumPy | Graelles simples per a la v1 |
+| Id hash a partir de `N` + pistes | Identitat jugable estable |
+| Llavor per tauler | Individuals reproducibles; lots no deterministes per disseny |
 
-### 5.4 Difficulty model (`rater.py`)
+### 5.4 Model de dificultat (`rater.py`)
 
-Techniques always run easy → hard. After any progress, the rater **restarts from `direct`**.
+Les tècniques sempre van de fàcil a difícil. Després de qualsevol progrés, el rater **reinicia des de `direct`**.
 
-1. **`direct`** — edge facts (clue `1` → place `N`; clue `N` → line `1…N`).
-2. **`latin`** — naked / hidden singles.
-3. **`visibility`** — tallest-building bounds.
-4. **`line_enum`** — permute remaining Latin lines vs end clues.
-5. **`shallow_case`** — depth-1 case split on 2–3 candidates.
-6. **`deep_search`** — branch until the unique solution.
+1. **`direct`** — fets immediats de les vores (pista `1` → col·loca `N`; pista `N` → línia `1…N`).
+2. **`latin`** — singles nusos / amagats.
+3. **`visibility`** — límits de l’edifici més alt.
+4. **`line_enum`** — permuta les línies llatines restants davant les pistes dels extrems.
+5. **`shallow_case`** — cas a profunditat 1 sobre 2–3 candidats.
+6. **`deep_search`** — ramifica fins a la solució única.
 
 ```text
 score = Σ (weight[technique] × count[technique])
@@ -335,15 +340,15 @@ score = Σ (weight[technique] × count[technique])
 | hard | < 150 |
 | expert | ≥ 150 |
 
-Coordinates in the `rate` trace are `(row, col)` with `(0,0)` at the top-left.
+Les coordenades a la traça de `rate` són `(row, col)` amb `(0,0)` a dalt a l’esquerra.
 
 ---
 
-## 6. License and attribution
+## 6. Llicència i atribució
 
-- **Project** (code, art, rules, sample boards, PDFs, STLs, photos): [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/) — see [`LICENSE`](LICENSE).
-- **Fonts** (Cormorant Garamond, Cinzel): SIL Open Font License 1.1 — see [`NOTICE`](NOTICE) and `2d_prints/graphics/fonts/`.
+- **Projecte** (codi, art, regles, taulers d’exemple, PDF, STL, fotos): [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/) — vegeu [`LICENSE`](LICENSE).
+- **Tipografies** (Cormorant Garamond, Cinzel): SIL Open Font License 1.1 — vegeu [`NOTICE`](NOTICE) i `2d_prints/graphics/fonts/`.
 
-The 3D designs (board, buildings, clue tokens, and related STLs) are by [cpsola](https://github.com/cpsola). The box is remixed from [Magnetic Box (Parametric)](https://www.printables.com/model/643648-magnetic-box-parametric) (CC BY 4.0). The 2D art, rules materials, and software were created by [cpsola](https://github.com/cpsola) with Cursor as AI coding assistant.
+Els dissenys 3D (tauler, edificis, fitxes de pista i STL relacionats) són de [cpsola](https://github.com/cpsola). La caixa és un remix de [Magnetic Box (Parametric)](https://www.printables.com/model/643648-magnetic-box-parametric) (CC BY 4.0). L’art 2D, els materials de regles i el programari els ha creat [cpsola](https://github.com/cpsola) amb Cursor com a assistent de programació amb IA.
 
-Please credit **Enlairats** and link back to this repository when you share non-commercial derivatives.
+Si compartiu derivats no comercials, citeu **Enlairats** i enllaceu aquest repositori.
