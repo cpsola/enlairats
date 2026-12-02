@@ -177,6 +177,7 @@ Genera el PDF del llibre de regles d’Enlairats a partir del text encastat (cat
 ```bash
 python3 -m skyscrapers print_rules
 python3 -m skyscrapers print_rules --a4
+python3 -m skyscrapers print_rules --card-size 8 --a4
 python3 -m skyscrapers print_rules --lang en
 python3 -m skyscrapers print_rules --lang en --a4
 python3 -m skyscrapers print_rules --output 2d_prints/rules/sample_instructions.pdf
@@ -186,7 +187,8 @@ python3 -m skyscrapers print_rules --output 2d_prints/rules/sample_instructions.
 | ----- | ----------- | ---------- |
 | `--lang` | `ca` | `ca` o `en` |
 | `--output` | depèn de `--lang` / `--a4` | Vegeu més avall |
-| `--a4` | off | Imposa les 6 pàgines en un A4 vertical (rajoles 9×9 cm); el dors és el logo |
+| `--a4` | off | Imposa les cartes en fulls A4 (l’empaquetat s’adapta a `--card-size`); el dors és el logo |
+| `--card-size` | `10` (o `9` amb `--a4`) | Costat de la carta quadrada (**cm**); amb `--a4` falla només si una sola carta no cap a l’A4 |
 
 Fitxers de sortida per defecte:
 
@@ -195,7 +197,7 @@ Fitxers de sortida per defecte:
 | Pàgines quadrades | `sample_instructions.pdf` | `sample_instructions_en.pdf` |
 | Imposició A4 | `sample_instructions_a4.pdf` | `sample_instructions_en_a4.pdf` |
 
-Amb `--a4`, imprimiu en **dúplex, gir pel cantó llarg**, i després retalleu sis cartes de **9×9 cm**.
+El contingut es dissenya a 10×10 cm i s’escala uniformement fins a `--card-size`. Amb `--a4`, les cartes s’empaqueten en tants fulls com calgui (orientació i graella òptimes); imprimiu en **dúplex, gir pel cantó llarg**, i retalleu les cartes de la mida demanada (per defecte **9×9 cm**).
 
 ### 4.6 `print_boards`
 

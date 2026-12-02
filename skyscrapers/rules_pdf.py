@@ -1,12 +1,15 @@
 """
-Generate a 10×10 cm Modernista-styled Enlairats rules booklet PDF.
+Generate a Modernista-styled Enlairats rules booklet PDF.
+
+Content is designed on a fixed 10×10 cm canvas and scaled uniformly to
+``card_size_cm`` (standalone square pages or A4 cut tiles).
 """
 
 from __future__ import annotations
 
 from pathlib import Path
 
-from reportlab.lib.pagesizes import A4
+from reportlab.lib.pagesizes import A4, landscape as page_landscape
 from reportlab.lib.utils import ImageReader, simpleSplit
 from reportlab.pdfgen import canvas
 
@@ -26,15 +29,20 @@ from .boards_pdf import (
     _set_stroke,
 )
 
-PAGE = 10 * CM  # 10×10 cm square (content design size / non-A4 PDF)
-# A4 imposition tile size (slightly smaller than PAGE to leave sheet margins).
-A4_TILE = 9 * CM
+# Content is always drawn in this design coordinate system, then scaled.
+DESIGN_PAGE_CM = 10.0
+PAGE = DESIGN_PAGE_CM * CM
+DEFAULT_CARD_CM = 10.0  # standalone square PDF pages
+DEFAULT_A4_CARD_CM = 9.0  # default cut-tile side for A4 packing
 # Safe content inset clear of the triple frame and corner curls.
 MARGIN = 1.35 * CM
 FRAME_INSET = 0.14 * CM
 FRAME_FLOURISH_MAX = 0.22 * CM
 # Warm parchment matching cover_v2.png edges (not the cooler CREAM used elsewhere).
 COVER_PARCHMENT = (238 / 255, 218 / 255, 189 / 255)
+# A4 packing margins/gap when imposing six cards.
+A4_GAP_CM = 0.25
+A4_MARGIN_CM = 0.45
 
 # Typography defaults
 TITLE_SIZE = 11.0
@@ -830,9 +838,21 @@ def _default_rules_output(lang: str, *, a4: bool) -> Path:
     return rules_dir / name
 
 
-def write_rules_pdf(output_path: Path | None = None, *, lang: str = "ca") -> Path:
-    """Build the 10×10 cm rules booklet (one square page per sheet)."""
+def _normalize_card_size_cm(card_size_cm: float) -> float:
+    if card_size_cm <= 0:
+        raise ValueError("--card-size must be positive")
+    return float(card_size_cm)
+
+
+def write_rules_pdf(
+    output_path: Path | None = None,
+    *,
+    lang: str = "ca",
+    card_size_cm: float = DEFAULT_CARD_CM,
+) -> Path:
+    """Build the rules booklet (one square page per sheet), scaled to card_size_cm."""
     lang = _set_lang(lang)
+    card_size_cm = _normalize_card_size_cm(card_size_cm)
     if output_path is None:
         output_path = _default_rules_output(lang, a4=False)
     output_path = Path(output_path)
@@ -841,11 +861,16 @@ def write_rules_pdf(output_path: Path | None = None, *, lang: str = "ca") -> Pat
     _register_fonts()
     output_path.parent.mkdir(parents=True, exist_ok=True)
 
-    c = canvas.Canvas(str(output_path), pagesize=(PAGE, PAGE))
+    page_pt = card_size_cm * CM
+    scale = card_size_cm / DESIGN_PAGE_CM
+    c = canvas.Canvas(str(output_path), pagesize=(page_pt, page_pt))
     for i, name in enumerate(_register_rules_page_forms(c)):
         if i > 0:
             c.showPage()
+        c.saveState()
+        c.scale(scale, scale)
         c.doForm(name)
+        c.restoreState()
     c.save()
     return output_path
 
@@ -862,16 +887,70 @@ def _page_logo_back(c: canvas.Canvas) -> None:
     )
 
 
-def write_rules_a4_pdf(output_path: Path | None = None, *, lang: str = "ca") -> Path:
-    """
-    Impose all six rules pages on one portrait A4 sheet (duplex).
+def _max_a4_card_cm() -> float:
+    """Largest square card side (cm) that fits alone on portrait or landscape A4."""
+    gap = A4_GAP_CM * CM
+    margin = A4_MARGIN_CM * CM
+    best = 0.0
+    for pw, ph in (A4, page_landscape(A4)):
+        usable_w = pw - 2 * margin
+        usable_h = ph - 2 * margin
+        best = max(best, min(usable_w, usable_h) / CM)
+    return best
 
-    Front: 2×3 grid of 9×9 cm tiles (content designed at 10×10, scaled down).
-    Back: same grid with the game logo only (parchment + cover_v2, no frame),
-    column-mirrored for long-edge duplex flip so each cut card has
-    rules on the front and an upright logo on the back.
+
+def _best_a4_rules_layout(
+    card_size_cm: float,
+) -> tuple[tuple[float, float], int, int, bool]:
+    """
+    Pick portrait or landscape A4 packing for maximum cards per page.
+
+    Raises ValueError if a single card does not fit on A4 with margins.
+    """
+    tile = card_size_cm * CM
+    gap = A4_GAP_CM * CM
+    margin = A4_MARGIN_CM * CM
+
+    def fit(page_size: tuple[float, float]) -> tuple[int, int, int]:
+        pw, ph = page_size
+        usable_w = pw - 2 * margin
+        usable_h = ph - 2 * margin
+        if tile > usable_w + 1e-6 or tile > usable_h + 1e-6:
+            return 0, 0, 0
+        cols = max(1, int((usable_w + gap) // (tile + gap)))
+        rows = max(1, int((usable_h + gap) // (tile + gap)))
+        return cols * rows, cols, rows
+
+    p_count, p_cols, p_rows = fit(A4)
+    l_count, l_cols, l_rows = fit(page_landscape(A4))
+    if p_count == 0 and l_count == 0:
+        raise ValueError(
+            f"--card-size {card_size_cm:g} cm does not fit on an A4 page "
+            f"(max ≈ {_max_a4_card_cm():.2f} cm with current margins)"
+        )
+    if l_count > p_count:
+        return page_landscape(A4), l_cols, l_rows, True
+    return A4, p_cols, p_rows, False
+
+
+def write_rules_a4_pdf(
+    output_path: Path | None = None,
+    *,
+    lang: str = "ca",
+    card_size_cm: float = DEFAULT_A4_CARD_CM,
+) -> tuple[Path, dict[str, float | int | bool]]:
+    """
+    Impose all six rules pages on A4 sheet(s) for duplex home printing.
+
+    Cards are packed to maximize count per page (portrait or landscape).
+    Content is designed at 10×10 cm and scaled uniformly to ``card_size_cm``.
+    Each front sheet is followed by a column-mirrored logo-back sheet so
+    long-edge duplex flip keeps backs upright after cutting.
+
+    Raises ValueError if a single card is larger than A4 (with margins).
     """
     lang = _set_lang(lang)
+    card_size_cm = _normalize_card_size_cm(card_size_cm)
     if output_path is None:
         output_path = _default_rules_output(lang, a4=True)
     output_path = Path(output_path)
@@ -880,17 +959,12 @@ def write_rules_a4_pdf(output_path: Path | None = None, *, lang: str = "ca") -> 
     _register_fonts()
     output_path.parent.mkdir(parents=True, exist_ok=True)
 
-    # Portrait A4: 2 columns × 3 rows of 9×9 cm tiles.
-    cols, rows = 2, 3
-    page_size = A4
+    page_size, cols, rows, is_landscape = _best_a4_rules_layout(card_size_cm)
     aw, ah = page_size
-    gap = 0.25 * CM
-    margin = 0.45 * CM
-    avail_w = aw - 2 * margin - (cols - 1) * gap
-    avail_h = ah - 2 * margin - (rows - 1) * gap
-    # Prefer exact 9 cm tiles; only shrink further if the sheet is too tight.
-    scale = min(A4_TILE / PAGE, avail_w / (cols * PAGE), avail_h / (rows * PAGE))
-    tile = PAGE * scale
+    gap = A4_GAP_CM * CM
+    tile = card_size_cm * CM
+    scale = card_size_cm / DESIGN_PAGE_CM
+    per_page = cols * rows
     total_w = cols * tile + (cols - 1) * gap
     total_h = rows * tile + (rows - 1) * gap
     start_x = (aw - total_w) / 2
@@ -906,7 +980,7 @@ def write_rules_a4_pdf(output_path: Path | None = None, *, lang: str = "ca") -> 
     _page_logo_back(c)
     c.endForm()
 
-    def place_grid(form_names: list[str], *, mirror_cols: bool = False) -> None:
+    def place_chunk(form_names: list[str], *, mirror_cols: bool = False) -> None:
         for index, name in enumerate(form_names):
             col = index % cols
             row = index // cols  # 0 = top
@@ -920,8 +994,24 @@ def write_rules_a4_pdf(output_path: Path | None = None, *, lang: str = "ca") -> 
             c.doForm(name)
             c.restoreState()
 
-    place_grid(names)
-    c.showPage()
-    place_grid([logo_name] * 6, mirror_cols=True)
+    front_pages = 0
+    for page_start in range(0, len(names), per_page):
+        chunk = names[page_start : page_start + per_page]
+        if page_start > 0:
+            c.showPage()
+        place_chunk(chunk)
+        front_pages += 1
+        c.showPage()
+        place_chunk([logo_name] * len(chunk), mirror_cols=True)
+
     c.save()
-    return output_path
+    info: dict[str, float | int | bool] = {
+        "card_size_cm": card_size_cm,
+        "cols": cols,
+        "rows": rows,
+        "per_page": per_page,
+        "landscape": is_landscape,
+        "front_pages": front_pages,
+        "pages": front_pages * 2,
+    }
+    return output_path, info

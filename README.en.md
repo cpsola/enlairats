@@ -174,6 +174,7 @@ Builds the printable Enlairats rules booklet PDF from embedded rules text (Catal
 ```bash
 python3 -m skyscrapers print_rules
 python3 -m skyscrapers print_rules --a4
+python3 -m skyscrapers print_rules --card-size 8 --a4
 python3 -m skyscrapers print_rules --lang en
 python3 -m skyscrapers print_rules --lang en --a4
 python3 -m skyscrapers print_rules --output 2d_prints/rules/sample_instructions.pdf
@@ -183,7 +184,8 @@ python3 -m skyscrapers print_rules --output 2d_prints/rules/sample_instructions.
 | ------ | ------- | ------- |
 | `--lang` | `ca` | `ca` or `en` |
 | `--output` | depends on `--lang` / `--a4` | See below |
-| `--a4` | off | Impose all 6 pages on one portrait A4 (9×9 cm tiles); backs = logo |
+| `--a4` | off | Impose cards on A4 sheet(s) (packing adapts to `--card-size`); backs = logo |
+| `--card-size` | `10` (or `9` with `--a4`) | Outer square card side (**cm**); with `--a4`, errors only if a single card is larger than A4 |
 
 Default output files:
 
@@ -192,7 +194,7 @@ Default output files:
 | Square pages | `sample_instructions.pdf` | `sample_instructions_en.pdf` |
 | A4 imposition | `sample_instructions_a4.pdf` | `sample_instructions_en_a4.pdf` |
 
-With `--a4`, print **duplex, flip on the long edge**, then cut six **9×9 cm** cards.
+Content is designed at 10×10 cm and scaled uniformly to `--card-size`. With `--a4`, cards are packed across as many sheets as needed (best orientation/grid); print **duplex, flip on the long edge**, then cut cards at the requested size (default **9×9 cm**).
 
 ### 4.6 `print_boards`
 

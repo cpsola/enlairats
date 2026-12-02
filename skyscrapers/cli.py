@@ -170,7 +170,7 @@ def build_parser() -> argparse.ArgumentParser:
 
     rules = sub.add_parser(
         "print_rules",
-        help="Create the 10×10 cm Enlairats rules booklet PDF",
+        help="Create the Enlairats rules booklet PDF",
     )
     rules.add_argument(
         "--output",
@@ -186,8 +186,19 @@ def build_parser() -> argparse.ArgumentParser:
         "--a4",
         action="store_true",
         help=(
-            "Impose all 6 pages on one portrait A4 sheet (2×3 grid); "
+            "Impose rules cards on A4 sheet(s) (packing adapts to --card-size); "
             "backs show the game logo only — duplex print and cut"
+        ),
+    )
+    rules.add_argument(
+        "--card-size",
+        type=float,
+        default=None,
+        metavar="CM",
+        help=(
+            "Outer square card side length in centimetres "
+            "(default: 10 without --a4, 9 with --a4). "
+            "With --a4, errors only if a single card is larger than A4"
         ),
     )
     rules.add_argument(
@@ -379,29 +390,51 @@ def _cmd_print_boards(args: argparse.Namespace) -> int:
 
 
 def _cmd_print_rules(args: argparse.Namespace) -> int:
-    from .rules_pdf import write_rules_a4_pdf, write_rules_pdf
+    from .rules_pdf import (
+        DEFAULT_A4_CARD_CM,
+        DEFAULT_CARD_CM,
+        write_rules_a4_pdf,
+        write_rules_pdf,
+    )
+
+    if args.card_size is not None and args.card_size <= 0:
+        print("error: --card-size must be positive", file=sys.stderr)
+        return 2
+    card_size = args.card_size
+    if card_size is None:
+        card_size = DEFAULT_A4_CARD_CM if args.a4 else DEFAULT_CARD_CM
 
     try:
         if args.a4:
-            path = write_rules_a4_pdf(args.output, lang=args.lang)
+            path, info = write_rules_a4_pdf(
+                args.output, lang=args.lang, card_size_cm=card_size
+            )
         else:
-            path = write_rules_pdf(args.output, lang=args.lang)
+            path = write_rules_pdf(
+                args.output, lang=args.lang, card_size_cm=card_size
+            )
+            info = None
     except FileNotFoundError as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return 1
+    except ValueError as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 1
     except Exception as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 1
 
-    if args.a4:
+    if args.a4 and info is not None:
+        orient = "landscape" if info["landscape"] else "portrait"
         print(
             f"Wrote rules booklet → {path.resolve()}  "
-            "(A4 portrait 2×3 of 9×9 cm; front=rules, back=logo; "
-            f"duplex, flip long edge; lang={args.lang})"
+            f"(A4 {orient} {info['cols']}×{info['rows']} of "
+            f"{card_size:g}×{card_size:g} cm; {info['pages']} page(s); "
+            f"front=rules, back=logo; duplex, flip long edge; lang={args.lang})"
         )
     else:
         print(
             f"Wrote rules booklet → {path.resolve()}  "
-            f"(10×10 cm pages, lang={args.lang})"
+            f"({card_size:g}×{card_size:g} cm pages, lang={args.lang})"
         )
     return 0
